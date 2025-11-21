@@ -1,0 +1,13 @@
+[Unit]
+Description=MISSION-OBC Interface Software Status Command Client
+After=network-online.target ifsw-monitoring.service
+Before=ifsw-server.service
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/open-set/src/IFSW/
+ExecStart=/opt/open-set/sys/ifsw-client
+Restart=always
+
+[Install]
+WantedBy=multi-user.target

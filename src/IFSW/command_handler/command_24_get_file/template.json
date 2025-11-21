@@ -1,0 +1,6 @@
+{
+ "command_id": "0x24",
+ "parameter": [
+    {"config_file_name": "\/export\/home\/exp-01\/00_docker-compose.yml"}
+ ]
+}

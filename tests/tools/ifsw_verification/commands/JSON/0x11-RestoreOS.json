@@ -1,0 +1,8 @@
+{
+  "command_id": "0x11",
+  "parameter": [
+        {"device_id": 0},
+        {"progress_id": 0},
+        {"progress_bytes": 0}
+      ]
+ }

@@ -1,0 +1,25 @@
+/var/log/*.log
+{
+	rotate 7
+	daily
+	missingok
+	compress
+	su root root
+	postrotate
+	  /usr/bin/find /var/log/ -name '*.gz' -type f -mtime +7 -delete
+	  /usr/bin/find /var/log/ -name '*.log' -type f -mtime +7 -delete
+	endscript
+}
+ 
+/var/log/AppLog*/*.log 
+{
+	rotate 7
+	daily
+	missingok
+	compress
+	su root root
+	postrotate
+	  /usr/bin/find /var/log/AppLog* -name '*.gz' -mtime +7 -delete
+	  /usr/bin/find /var/log/AppLog* -name '*.log' -mtime +7 -delete
+	endscript
+}

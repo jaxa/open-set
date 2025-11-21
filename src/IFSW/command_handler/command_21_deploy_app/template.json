@@ -1,0 +1,9 @@
+{
+ "command_id": "0x21",
+ "parameter": [
+    {"deploy_method": "0x00"},
+     //There are two deployment methods: deployment to the Doker service(0x00) and deployment to the SCFW-node service(0x01)
+    {"image_file": "hello.tar.gz"},
+    {"app_uid": "0x01"} 
+ ]
+}

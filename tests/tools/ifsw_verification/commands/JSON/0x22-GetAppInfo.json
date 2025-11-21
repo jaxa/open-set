@@ -1,0 +1,6 @@
+{
+ "command_id": "0x22",
+ "parameter": [
+    {"deploy_method": "0x00"}
+ ]
+}

@@ -1,0 +1,14 @@
+[Unit]
+Description=MISSION-OBC Interface Software Control Command Server
+After=network-online.target ifsw-client.service
+Before=
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/open-set/src/IFSW/
+ExecStart=/opt/open-set/sys/ifsw-server
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
+

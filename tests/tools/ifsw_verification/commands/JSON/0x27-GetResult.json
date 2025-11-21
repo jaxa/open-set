@@ -1,0 +1,7 @@
+{
+ "command_id": "0x27",
+ "parameter": [
+    {"app_uid": "0x01"},
+    {"obs_id": "0x0001"}
+ ]
+}

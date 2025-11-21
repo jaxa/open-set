@@ -1,0 +1,7 @@
+{
+ "command_id": "0x12",
+ "parameter": [
+       {"device_id": 0},
+       {"installer_list": ["/opt/open-set/sys/restore_symbolic_link.sh"]}
+     ]
+}

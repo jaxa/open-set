@@ -1,0 +1,12 @@
+[Unit]
+Description=MISSION-OBC Webhook Receiver for Prometheus-MQTT Bridge 
+After=network-online.target alertmanager.service
+Before=ifsw-monitoring.service
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/open-set/src/EventHub/WebhookReceiver/
+ExecStart=/opt/open-set/sys/webhook_receiver
+
+[Install]
+WantedBy=multi-user.target

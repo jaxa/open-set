@@ -1,0 +1,9 @@
+[Unit]
+Description=health check
+
+[Timer]
+OnCalendar=*-*-* *:*:00
+Unit=health_check.service
+
+[Install]
+WantedBy=multi-user.target

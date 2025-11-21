@@ -1,0 +1,22 @@
+# ----------------------------------------------------------------------
+# Copyright 2025 Japan Aerospace Exploration Agency (JAXA)
+# Licensed under the Apache License, Version 2.0 (see LICENSE for details).
+# SPDX-License-Identifier: Apache-2.0
+# ----------------------------------------------------------------------
+groups:
+- name: storage_overload
+  rules:
+  - alert: storage_overload
+    expr: sum(container_fs_usage_bytes{container_label_com_docker_compose_config_hash != ""} / container_fs_limit_bytes{container_label_com_docker_compose_config_hash != ""}) > 0.75
+    for: 5s
+    labels:
+      severity: Marginal
+    annotations:
+      summary: "{\"IR_ID\": 4 , \"MESSAGE\": \"Stop applications due to storage overload!\"}"
+      description: ""
+
+# Severity: 
+# 1. Catastorophic 
+# 2. Critical
+# 3. Marginal
+# 4. Minor

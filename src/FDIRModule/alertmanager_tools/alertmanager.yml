@@ -1,0 +1,21 @@
+# ----------------------------------------------------------------------
+# Copyright 2025 Japan Aerospace Exploration Agency (JAXA)
+# Licensed under the Apache License, Version 2.0 (see LICENSE for details).
+# SPDX-License-Identifier: Apache-2.0
+# ----------------------------------------------------------------------
+route:
+  group_by: ['alertname']
+  group_wait: 1s
+  group_interval: 1m
+  repeat_interval: 29m
+  receiver: 'web.hook'
+receivers:
+  - name: 'web.hook'
+    webhook_configs:
+      - url: 'http://127.0.0.1:5001/'
+inhibit_rules:
+  - source_match:
+      severity: 'critical'
+    target_match:
+      severity: 'warning'
+    equal: ['alertname', 'dev', 'instance']

@@ -1,0 +1,22 @@
+# ----------------------------------------------------------------------
+# Copyright 2025 Japan Aerospace Exploration Agency (JAXA)
+# Licensed under the Apache License, Version 2.0 (see LICENSE for details).
+# SPDX-License-Identifier: Apache-2.0
+# ----------------------------------------------------------------------
+groups:
+- name: application_timeout
+  rules:
+  - alert: application_timeout
+    expr: system_uptime > 1200
+    for: 5s
+    labels:
+      severity: Minor
+    annotations:
+      summary: "{\"IR_ID\": 4, \"MESSAGE\": \"Stop applications due to Timeout!\"}"
+      description: "system_uptime > 1200"
+
+# Severity: 
+# 1. Catastorophic 
+# 2. Critical
+# 3. Marginal
+# 4. Minor

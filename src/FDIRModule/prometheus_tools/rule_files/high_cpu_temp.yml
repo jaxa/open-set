@@ -1,0 +1,22 @@
+# ----------------------------------------------------------------------
+# Copyright 2025 Japan Aerospace Exploration Agency (JAXA)
+# Licensed under the Apache License, Version 2.0 (see LICENSE for details).
+# SPDX-License-Identifier: Apache-2.0
+# ----------------------------------------------------------------------
+groups:
+- name: high_cpu_temp_clockdown
+  rules:
+  - alert: high_cpu_temp
+    expr: (sensors_temp_input >= 70) and (sensors_temp_input < 90)
+    for: 5s
+    labels:
+      severity: Marginal
+    annotations:
+      summary: "{\"IR_ID\": 3, \"MESSAGE\": \"Clockdown due to high cpu temperature!\"}"
+      description: "(sensors_temp_input >= 70) and (sensors_temp_input < 90)"
+
+# Severity: 
+# 1. Catastorophic 
+# 2. Critical
+# 3. Marginal
+# 4. Minor

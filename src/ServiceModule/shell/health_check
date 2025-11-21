@@ -1,0 +1,32 @@
+#!/bin/bash
+# ----------------------------------------------------------------------
+# Copyright 2025 Japan Aerospace Exploration Agency (JAXA)
+# Licensed under the Apache License, Version 2.0 (see LICENSE for details).
+# SPDX-License-Identifier: Apache-2.0
+# ----------------------------------------------------------------------
+
+# unit file
+SERVICE_UNITS=("systemd-timesyncd.service" "ssh.service" "vsftpd.service" "logrotate.timer" "health_check.timer" "docker.service" "mosquitto.service" "telegraf.service" "prometheus.service" "webhook_receiver.service" "alertmanager.service" "ifsw-monitoring.service" "ifsw-client.service" "ifsw-server.service" "network.target")
+
+# check
+check_service_status() {
+    local service_unit="$1"
+    systemctl status "$service_unit" | grep "Active: active" > /dev/null
+    if [ $? -eq 0 ]; then
+        return 0 # OK
+    else
+        return 1 # NG
+    fi
+}
+
+# result
+for service_unit in "${SERVICE_UNITS[@]}"; do
+    check_service_status "$service_unit"
+    if [ $? -eq 0 ]; then
+        echo "Service health check : $service_unit OK"
+    else
+        echo "Service health check : $service_unit NG"
+        # NG -> restart
+        systemctl restart "$service_unit"
+    fi
+done

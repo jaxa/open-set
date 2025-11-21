@@ -1,0 +1,18 @@
+{
+ "command_id": "0x63",
+ "parameter": [
+     {"target": "/mnt/open-set/trash"},
+     // Full path of the item to be deleted, or the Docker image name: tag of the item to be deleted.
+     // e.g.,：{"target" : "AppXXX:latest"}
+     {"type": "0x00"},
+     // Regular file 0x00 / Directory 0x01 / Docker image 0x02
+     {"date": "2023-01-01T00:00:00+09:00"}
+     // Specify the time condition for deletion (optional)
+     // Delete files whose last modified time is earlier then this timestamp
+     // Note that the system's standard time is not Japan Standard Time, but 32-bit Unix timestamp(UTC)
+     // Format：
+     // When no time zone is specified（UTC）："YYYY-MM-ddThh:mm:ss"
+     // When a time zone is specified："YYYY-MM-ddThh:mm:ss+hh:mm"
+     // e.g.,：To delete files older then the year 2023 in Japan Standard Time, specify it like "2023-01-01T00:00:00+09:00"
+ ]
+}

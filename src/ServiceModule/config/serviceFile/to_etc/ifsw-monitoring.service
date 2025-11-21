@@ -1,0 +1,13 @@
+[Unit]
+Description=MISSION-OBC Directory Monitoring Service
+After=network-online.target webhook_receiver.service
+Before=ifsw-client.service
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/open-set/src/IFSW/
+ExecStart=/opt/open-set/sys/ifsw-monitoring
+Restart=always
+
+[Install]
+WantedBy=multi-user.target

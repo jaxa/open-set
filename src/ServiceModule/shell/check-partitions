@@ -1,0 +1,38 @@
+#!/bin/bash
+# ----------------------------------------------------------------------
+# Copyright 2025 Japan Aerospace Exploration Agency (JAXA)
+# Licensed under the Apache License, Version 2.0 (see LICENSE for details).
+# SPDX-License-Identifier: Apache-2.0
+# ----------------------------------------------------------------------
+
+current_date=$(date +%Y-%m-%d)
+log_file="/var/log/fsck_$current_date.log"
+timestamp() {
+    while IFS= read -r line; do
+        echo "$(date '+%Y-%m-%d %H:%M:%S') $line"
+    done
+}
+
+exec > >(timestamp | tee -a $log_file) 2>&1
+
+partitions=$(df --output=source | grep '^/dev/' | awk 'NR>1 {print $1}')
+echo $partitions
+for partition in $partitions; do
+    mount_point=$(df --output=source,target | grep "$partition" | awk '{print $2}')
+
+    if [ -n "$mount_point" ]; then
+        if sudo umount $partition; then
+            sudo fsck -n $partition
+            sudo mount $partition $mount_point
+            echo "File system check on ${partition} completed."
+        else
+            echo "Unable to unmount partition ${partition}. Skip the file system check."
+        fi
+    else
+        sudo fsck -n $partition
+        echo "File system check on ${partition} completed."
+    fi
+done
+
+exit 0
+

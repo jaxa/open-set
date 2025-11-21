@@ -1,0 +1,10 @@
+services:
+  yolov5:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: open-set/sampleapp-yolov5
+    volumes:
+      - ./obs-0001:/workspace
+    working_dir: /yolov5
+    command: python3 detect.py --source /workspace/input/sample_image.jpg --device cpu --project /workspace/output --name . --exist-ok --save-txt --save-csv --save-conf --classes 2

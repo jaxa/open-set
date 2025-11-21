@@ -1,0 +1,14 @@
+{
+ "command_id": "0x60",
+ "parameter": [
+     {"file_path": "hello.tar.gz"},
+     {"attribute": "0x00"},
+     // 0x00	app
+     // 0x01	model
+     // 0x10	executer
+     // 0x20	image
+     // 0x21	input
+     {"app_uid": "0x01"},
+     {"obs_id": "0x0001"}     
+ ]
+}

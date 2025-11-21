@@ -1,0 +1,11 @@
+[Unit]
+Description=MISSION-OBC Prometheus Alert Manager
+After=network-online.target prometheus.service
+Before=webhook_receiver.service
+
+[Service]
+Type=simple
+ExecStart=/alertmanager-0.26.0.linux-amd64/alertmanager --config.file=/alertmanager-0.26.0.linux-amd64/alertmanager.yml
+
+[Install]
+WantedBy=multi-user.target

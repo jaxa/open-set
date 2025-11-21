@@ -1,0 +1,6 @@
+{
+ "command_id": "0x10",
+ "parameter": [
+      {"device_id": 0}
+    ]
+}

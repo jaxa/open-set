@@ -1,0 +1,22 @@
+# ----------------------------------------------------------------------
+# Copyright 2025 Japan Aerospace Exploration Agency (JAXA)
+# Licensed under the Apache License, Version 2.0 (see LICENSE for details).
+# SPDX-License-Identifier: Apache-2.0
+# ----------------------------------------------------------------------
+groups:
+- name: high_gpu_temp_app_stop
+  rules:
+  - alert: high_gpu_temp
+    expr: (gpu_temp >= 70) and (gpu_temp < 90)
+    for: 5s
+    labels:
+      severity: Minor
+    annotations:
+      summary: "{\"IR_ID\": 4, \"MESSAGE\": \"Stop applications due to high gpu temperature!\"}"
+      description: "(gpu_temp >= 70) and (gpu_temp < 90)"
+
+# Severity: 
+# 1. Catastorophic 
+# 2. Critical
+# 3. Marginal
+# 4. Minor

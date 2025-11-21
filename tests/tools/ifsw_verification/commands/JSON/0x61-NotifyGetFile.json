@@ -1,0 +1,8 @@
+{
+ "command_id": "0x61",
+ "parameter": [
+     {"path": "/opt/open-set/tests/tools/sample_docker_images/hello.tar.gz"},
+     {"delete_file": 0},
+     {"app_uid": "0x01"}
+ ]
+}

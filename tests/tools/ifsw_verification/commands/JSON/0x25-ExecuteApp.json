@@ -1,0 +1,8 @@
+{
+ "command_id": "0x25",
+ "parameter": [
+   {"deploy_method": "0x00"},
+   {"app_uid": "0x01"},
+    {"obs_id": "0x0001"}
+ ]
+}

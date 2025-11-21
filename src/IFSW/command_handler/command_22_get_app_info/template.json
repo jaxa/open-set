@@ -1,0 +1,7 @@
+{
+ "command_id": "0x22",
+ "parameter": [
+    {"deploy_method": "0x00"}
+    //There are two deployment methods: deployment to the Doker service(0x00) and deployment to the SCFW-node service(0x01)
+ ]
+}

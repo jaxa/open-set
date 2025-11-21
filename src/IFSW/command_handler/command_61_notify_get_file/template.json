@@ -1,0 +1,10 @@
+{
+ "command_id": "0x61",
+ "parameter": [
+     {"path": "/opt/open-set/tests/tools/sample_docker_images/hello.tar"},
+     {"delete_file": 1},
+     //Whether to delete files. The default is to delete with "1", and "0"means not to delete
+     {"app_uid": "0x01"}
+     //0x00: No user. Subsequent values represent user IDs assigned in sequential order
+ ]
+}

@@ -1,0 +1,10 @@
+#!/bin/bash
+# ----------------------------------------------------------------------
+# Copyright 2025 Japan Aerospace Exploration Agency (JAXA)
+# Licensed under the Apache License, Version 2.0 (see LICENSE for details).
+# SPDX-License-Identifier: Apache-2.0
+# ----------------------------------------------------------------------
+source /opt/open-set/open-set_venv/bin/activate
+cd /opt/open-set/src/IFSW/
+python status_command_client.py
+deactivate

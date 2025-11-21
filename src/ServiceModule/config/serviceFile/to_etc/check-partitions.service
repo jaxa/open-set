@@ -1,0 +1,12 @@
+[Unit]
+Description=Check partitions at startup
+After=network-online.target loglotate.service
+Before=docker.service
+
+[Service]
+Type=oneshot
+ExecStart=/opt/open-set/sys/check-partitions
+RemainAfterExit=true
+
+[Install]
+WantedBy=multi-user.target
