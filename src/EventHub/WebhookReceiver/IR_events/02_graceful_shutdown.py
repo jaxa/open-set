@@ -33,7 +33,7 @@ def ExecuteIR():
         result1 = subprocess.Popen(cmd1, stdout=subprocess.PIPE, text=True)
         cmd2 = ["tee", "/proc/shutdown_request"]
         result2 = subprocess.Popen(cmd2, stdin=result1.stdout,
-                                   tdout=subprocess.PIPE, text=True)
+                                   stdout=subprocess.PIPE, text=True)
         output, error = result2.communicate()
         if result2.returncode != 0:
             raise Exception("Error: %s", error)
